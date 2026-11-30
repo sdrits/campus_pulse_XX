@@ -1,0 +1,2 @@
+Учебный файл для merge conflict.
+Версия: initial

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CAMPUS PULSE — афиша мероприятий</title>
+</head>
+<body>
+  <header class="top">
+    <h1 class="brand">CAMPUS PULSE</h1>
+    <div id="auth-bar" class="auth-bar"></div>
+  </header>
+
+  <main>
+    <div class="tabs" id="tabs"></div>
+
+    <section class="toolbar" aria-label="Фильтры">
+      <input id="f-q" type="search" placeholder="Поиск по названию" aria-label="Поиск по названию" />
+      <select id="f-cat" aria-label="Категория"><option value="">Все категории</option></select>
+      <select id="f-sort" aria-label="Сортировка по дате">
+        <option value="asc">Сначала ближайшие</option>
+        <option value="desc">Сначала дальние</option>
+      </select>
+      <label class="check"><input id="f-upcoming" type="checkbox" checked /> Только будущие</label>
+    </section>
+
+    <div id="status" role="status" aria-live="polite"></div>
+    <div id="grid" class="grid"></div>
+  </main>
+
+  <!-- Вход / регистрация -->
+  <dialog id="dlg-auth">
+    <form id="auth-form" novalidate>
+      <h2 id="auth-title">Вход</h2>
+      <label>Email <input id="auth-email" type="email" autocomplete="email" /></label>
+      <label>Пароль <input id="auth-pass" type="password" autocomplete="current-password" /></label>
+      <p id="auth-error" class="form-error" role="alert"></p>
+      <div class="row">
+        <button type="button" class="btn" data-act="close">Отмена</button>
+        <button type="submit" id="auth-submit" class="btn primary">Войти</button>
+      </div>
+      <p class="hint"><button type="button" class="link" data-act="switch-auth" id="auth-switch"></button></p>
+    </form>
+  </dialog>
+
+  <!-- Создание / редактирование события -->
+  <dialog id="dlg-form">
+    <form id="event-form" novalidate>
+      <h2 id="form-title">Новое событие</h2>
+      <label>Название (5–80 символов) <input name="title" maxlength="80" /></label>
+      <label>Описание (15–600 символов) <textarea name="description" rows="4" maxlength="600"></textarea></label>
+      <div class="two">
+        <label>Категория <select name="category"></select></label>
+        <label>Оформление карточки <select name="cover_style"></select></label>
+      </div>
+      <div class="two">
+        <label>Дата и время <input name="starts_at" type="datetime-local" /></label>
+        <label>Статус <select name="status"></select></label>
+      </div>
+      <label>Место <input name="location" maxlength="120" /></label>
+      <ul id="form-errors" class="form-error" role="alert"></ul>
+      <div class="row">
+        <button type="button" class="btn" data-act="close">Отмена</button>
+        <button type="submit" id="form-submit" class="btn primary">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Подробности -->
+  <dialog id="dlg-details">
+    <div id="details-body"></div>
+    <div class="row"><button type="button" class="btn" data-act="close-details">Закрыть</button></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
